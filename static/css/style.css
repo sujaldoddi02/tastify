@@ -1,0 +1,404 @@
+/* ============================
+   TASTIFY – PREMIUM UI SYSTEM
+============================ */
+
+/* DESIGN TOKENS */
+:root {
+    --primary: #E23744;
+    --primary-dark: #c92f3c;
+    --dark: #0f172a;
+    --light: #f9fafb;
+    --card-bg: rgba(255,255,255,0.92);
+    --radius-lg: 18px;
+    --radius-md: 12px;
+    --shadow-soft: 0 12px 30px rgba(0,0,0,0.08);
+    --shadow-strong: 0 20px 60px rgba(0,0,0,0.25);
+}
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+    background:
+        radial-gradient(1200px 600px at 10% -10%, #ffdde1 0%, transparent 60%),
+        radial-gradient(1200px 600px at 90% 10%, #e0f7fa 0%, transparent 60%),
+        linear-gradient(180deg, #fafafa, #f0f0f0);
+    color: #111827;
+    padding: 32px;
+}
+
+/* LINKS */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ============================
+   NAVBAR
+============================ */
+.navbar {
+    max-width: 1200px;
+    margin: 0 auto 48px auto;
+    padding: 18px 26px;
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(14px);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+}
+
+.brand span {
+    color: var(--primary);
+}
+
+.nav-links {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.nav-links a {
+    margin-left: 16px;
+    color: #111;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+/* ============================
+   HERO
+============================ */
+.hero {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.hero h1 {
+    font-size: 44px;
+    font-weight: 900;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 16px;
+    color: #555;
+}
+
+/* ============================
+   RESTAURANTS GRID
+============================ */
+.container {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 26px;
+}
+
+/* CARD */
+.card {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    backdrop-filter: blur(10px);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: var(--shadow-strong);
+}
+
+.card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 18px;
+}
+
+.card-content h2 {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.location {
+    font-size: 14px;
+    color: #666;
+}
+
+.rating {
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+/* BUTTON */
+.menu-link {
+    display: inline-block;
+    padding: 10px 18px;
+    background: var(--primary);
+    color: white;
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    font-weight: 700;
+    transition: all 0.25s ease;
+}
+
+.menu-link:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+/* ============================
+   CHATBOT – REAL CONVERSATION
+============================ */
+
+/* FLOAT BUTTON */
+#chatbot-btn {
+    position: fixed;
+    bottom: 26px;
+    right: 26px;
+    background: linear-gradient(135deg, #ff6a00, #ee0979);
+    color: white;
+    font-size: 22px;
+    padding: 16px;
+    border-radius: 50%;
+    box-shadow: var(--shadow-strong);
+    cursor: pointer;
+    z-index: 999;
+}
+
+/* CHAT BOX */
+#chatbot-box {
+    position: fixed;
+    bottom: 100px;
+    right: 26px;
+    width: 360px;
+    height: 500px;
+    background: #020617;
+    border-radius: 20px;
+    box-shadow: var(--shadow-strong);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 999;
+}
+
+#chatbot-box.open {
+    display: flex;
+}
+
+/* HEADER */
+.chat-header {
+    background: linear-gradient(135deg, #ff6a00, #ee0979);
+    color: white;
+    padding: 14px;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* BODY */
+.chat-body {
+    flex: 1;
+    padding: 14px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* BOT MESSAGE */
+.bot-msg {
+    align-self: flex-start;
+    background: #1e293b;
+    color: #e5e7eb;
+    padding: 10px 14px;
+    border-radius: 14px 14px 14px 4px;
+    max-width: 80%;
+    font-size: 14px;
+    animation: fadeIn 0.25s ease;
+}
+
+/* USER MESSAGE */
+.user-msg {
+    align-self: flex-end;
+    background: linear-gradient(135deg, #ff6a00, #ee0979);
+    color: white;
+    padding: 10px 14px;
+    border-radius: 14px 14px 4px 14px;
+    max-width: 80%;
+    font-size: 14px;
+    animation: fadeIn 0.25s ease;
+}
+
+/* FOOTER */
+.chat-footer {
+    display: flex;
+    padding: 12px;
+    background: #020617;
+    border-top: 1px solid #1e293b;
+}
+
+.chat-footer input {
+    flex: 1;
+    padding: 10px 14px;
+    border-radius: 20px;
+    border: none;
+    outline: none;
+    background: #1e293b;
+    color: white;
+}
+
+.chat-footer button {
+    margin-left: 8px;
+    padding: 8px 14px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(135deg, #ff6a00, #ee0979);
+    color: white;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.summary-container {
+    max-width: 520px;
+    margin: 40px auto;
+}
+
+.summary-card {
+    background: white;
+    padding: 24px;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 14px 0;
+}
+
+.summary-row.total {
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.payment-option {
+    display: block;
+    margin: 12px 0;
+    font-weight: 600;
+}
+
+.payment-option.disabled {
+    opacity: 0.5;
+}
+
+.pay-btn {
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px;
+    border-radius: 14px;
+    background: #22c55e;
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+}
+.orders-container {
+    max-width: 720px;
+    margin: 40px auto;
+}
+
+.order-card {
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+}
+
+.order-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.status {
+    padding: 6px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* Status Colors */
+.status.placed {
+    background: #fde68a;
+    color: #92400e;
+}
+
+.status.preparing {
+    background: #bfdbfe;
+    color: #1e40af;
+}
+
+.status.out_for_delivery {
+    background: #c7d2fe;
+    color: #3730a3;
+}
+
+.status.delivered {
+    background: #bbf7d0;
+    color: #065f46;
+}
+.menu-link {
+    background: #E23744;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 10px;
+}
+
+.menu-link:hover {
+    background: #c62828;
+}
+
+.card {
+    transition: transform 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}

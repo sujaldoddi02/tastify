@@ -1,0 +1,83 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Summary | Tastify</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="navbar">
+    <div class="brand">Tasti<span>fy</span></div>
+    <a href="/">← Back to Home</a>
+</div>
+
+<div class="summary-container">
+
+    <h1>Order Summary</h1>
+
+    <div class="summary-card">
+
+        {% for item in items %}
+        <div class="summary-row">
+            <div>
+                <strong>{{ item.name }}</strong><br>
+                <small>₹{{ item.price }} × {{ item.quantity }}</small>
+            </div>
+            <div>₹{{ item.subtotal }}</div>
+        </div>
+        {% endfor %}
+
+        <hr>
+
+        <div class="summary-row">
+            <span>Subtotal</span>
+            <span>₹{{ subtotal }}</span>
+        </div>
+
+        <div class="summary-row">
+            <span>Delivery Fee</span>
+            <span>₹40</span>
+        </div>
+
+        <div class="summary-row">
+            <span>Taxes</span>
+            <span>₹{{ tax }}</span>
+        </div>
+
+        <hr>
+
+        <div class="summary-row total">
+            <span>Total</span>
+            <span>₹{{ total }}</span>
+        </div>
+
+    </div>
+
+    <h2>Choose Payment Method</h2>
+
+    <form method="post" action="/place-order/">
+        {% csrf_token %}
+
+        <label class="payment-option">
+            <input type="radio" name="payment" required>
+            UPI (Google Pay / PhonePe)
+        </label>
+
+        <label class="payment-option">
+            <input type="radio" name="payment">
+            Cash on Delivery
+        </label>
+
+        <label class="payment-option disabled">
+            <input type="radio" disabled>
+            Credit / Debit Card (Coming Soon)
+        </label>
+
+        <button class="pay-btn">Place Order</button>
+    </form>
+
+</div>
+
+</body>
+</html>

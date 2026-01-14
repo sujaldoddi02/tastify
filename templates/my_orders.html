@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Orders | Tastify</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body style="background:#f8f8f8;">
+
+<h1 style="text-align:center;">My Orders 📦</h1>
+
+<div style="max-width:800px; margin:30px auto;">
+    {% if orders %}
+        {% for order in orders %}
+            <div style="
+                background:#fff;
+                padding:20px;
+                margin-bottom:20px;
+                border-radius:12px;
+                box-shadow:0 4px 12px rgba(0,0,0,0.08);
+            ">
+                <h3>
+                    Order #{{ order.id }}
+                    <span style="
+                        float:right;
+                        padding:6px 12px;
+                        border-radius:20px;
+                        font-size:14px;
+                        background:
+                        {% if order.status == 'PENDING' %}#ffeaa7
+                        {% elif order.status == 'PREPARING' %}#74b9ff
+                        {% else %}#55efc4{% endif %};
+                    ">
+                        {{ order.status }}
+                    </span>
+                </h3>
+
+                <p>Total Amount: <strong>₹{{ order.total_amount }}</strong></p>
+                <p>Placed on: {{ order.created_at }}</p>
+
+                <a class="menu-link" href="/order/{{ order.id }}/">
+                    View Details →
+                </a>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p style="text-align:center;">You haven’t placed any orders yet.</p>
+    {% endif %}
+</div>
+
+<div style="text-align:center;">
+    <a class="menu-link" href="/">⬅ Back to Home</a>
+</div>
+
+</body>
+</html>

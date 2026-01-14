@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Placed | Tastify</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body style="background:#f8f8f8;">
+
+<div style="
+    max-width:500px;
+    margin:80px auto;
+    background:#fff;
+    padding:40px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+">
+
+    <h1 style="color:#2ecc71;">🎉 Order Successful!</h1>
+
+    <p>Your order has been placed successfully.</p>
+
+    <p>
+        <strong>Order ID:</strong> #{{ order.id }}<br>
+        <strong>Total Paid:</strong> ₹{{ order.total_amount }}
+    </p>
+
+    <p>Status: <strong>{{ order.status }}</strong></p>
+
+    <br>
+
+    <a class="menu-link" href="/my-orders/">View My Orders</a>
+    <br><br>
+    <a href="/" style="text-decoration:none;">Continue Browsing 🍽️</a>
+
+</div>
+
+</body>
+</html>
+

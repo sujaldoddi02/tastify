@@ -1,0 +1,160 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tastify</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="brand">Tasti<span>fy</span></div>
+    <div class="nav-links">
+        {% if user.is_authenticated %}
+            Hi {{ user.username }} |
+            <a href="/my-orders/">My Orders</a> |
+            <a href="/logout/">Logout</a>
+        {% else %}
+            <a href="/login/">Login</a> |
+            <a href="/signup/">Signup</a>
+        {% endif %}
+    </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>Discover Pune’s Best Food 🍽️</h1>
+    <p>Curated restaurants • Smart recommendations • Fast ordering</p>
+</div>
+
+<!-- RESTAURANTS -->
+<div class="container">
+    {% for r in restaurants %}
+    <div class="card">
+        <img src="{{ r.image.url }}" alt="{{ r.name }}">
+        <div class="card-content">
+            <h2>{{ r.name }}</h2>
+            <p class="location">{{ r.location }}</p>
+            <p class="rating">⭐ {{ r.rating }}</p>
+            <a class="menu-link" href="/restaurant/{{ r.id }}/">View Menu</a>
+        </div>
+    </div>
+    {% empty %}
+        <p>No restaurants available.</p>
+    {% endfor %}
+</div>
+
+<!-- CHATBOT BUTTON -->
+<div id="chatbot-btn" onclick="toggleChat()">💬</div>
+
+<!-- CHATBOT WINDOW -->
+<div id="chatbot-box">
+    <div class="chat-header">
+        Tastify AI 🍔
+        <span onclick="toggleChat()">✖</span>
+    </div>
+
+    <div class="chat-body" id="chat-body">
+        <div class="bot-msg">
+            Hi 👋 Try typing <b>spicy food</b>, <b>veg dishes</b>, or <b>cheap food</b>
+        </div>
+    </div>
+
+    <div class="chat-footer">
+        <input type="text" id="chat-input" placeholder="Type your food preference..." />
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<!-- JS -->
+<script>
+function toggleChat() {
+    document.getElementById("chatbot-box").classList.toggle("open");
+}
+
+function sendMessage() {
+    const input = document.getElementById("chat-input");
+    const message = input.value.trim();
+    if (!message) return;
+
+    const chatBody = document.getElementById("chat-body");
+
+    // User message
+    const userMsg = document.createElement("div");
+    userMsg.className = "user-msg";
+    userMsg.innerText = message;
+    chatBody.appendChild(userMsg);
+
+    input.value = "";
+
+    fetch(`/chatbot/?message=${encodeURIComponent(message)}`)
+        .then(res => res.json())
+        .then(data => {
+            renderBotResponse(data);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        })
+        .catch(() => {
+            appendBotMessage("⚠️ Something went wrong. Try again.");
+        });
+}
+
+function renderBotResponse(data) {
+    const chatBody = document.getElementById("chat-body");
+
+    if (!data || data.type !== "recommendations" || !Array.isArray(data.items)) {
+        appendBotMessage("🤖 I couldn’t understand that. Try: spicy food, veg, cheap food.");
+        return;
+    }
+
+    if (data.items.length === 0) {
+        appendBotMessage("😕 No matching dishes found.");
+        return;
+    }
+
+    data.items.forEach(item => {
+        const botMsg = document.createElement("div");
+        botMsg.className = "bot-msg";
+        botMsg.innerHTML = `
+            <strong>${item.name}</strong><br>
+            ₹${item.price} • ${item.restaurant}<br>
+            <button onclick="addFromChatbot(${item.id})">Add to cart</button>
+        `;
+        chatBody.appendChild(botMsg);
+    });
+}
+
+function addFromChatbot(itemId) {
+    fetch("/chatbot/add-to-cart/", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "X-CSRFToken": getCSRFToken()
+        },
+        body: `item_id=${itemId}`
+    })
+    .then(res => res.json())
+    .then(data => {
+        appendBotMessage(data.message || "Added to cart 🛒");
+    });
+}
+
+function appendBotMessage(text) {
+    const chatBody = document.getElementById("chat-body");
+    const msg = document.createElement("div");
+    msg.className = "bot-msg";
+    msg.innerText = text;
+    chatBody.appendChild(msg);
+}
+
+function getCSRFToken() {
+    return document.cookie
+        .split("; ")
+        .find(row => row.startsWith("csrftoken="))
+        ?.split("=")[1];
+}
+</script>
+
+</body>
+</html>

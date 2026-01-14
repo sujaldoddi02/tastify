@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - Tastify</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<h1>Login</h1>
+
+<div style="max-width:400px; margin:auto; background:#fff; padding:20px; border-radius:10px;">
+    <form method="post">
+        {% csrf_token %}
+        <input type="text" name="username" placeholder="Username" required><br><br>
+        <input type="password" name="password" placeholder="Password" required><br><br>
+        <button class="menu-link" type="submit">Login</button>
+    </form>
+
+    <p style="margin-top:15px;">
+        Don’t have an account?
+        <a href="/signup/">Signup</a>
+    </p>
+</div>
+
+</body>
+</html>

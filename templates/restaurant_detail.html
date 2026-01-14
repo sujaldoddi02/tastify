@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ restaurant.name }}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<h1>{{ restaurant.name }}</h1>
+<p style="text-align:center;">{{ restaurant.location }} | ⭐ {{ restaurant.rating }}</p>
+
+<div style="max-width:600px; margin:30px auto; background:#fff; padding:20px; border-radius:10px;">
+    <h2>Menu</h2>
+<ul>
+    {% for item in menu_items %}
+        <li style="margin:10px 0;">
+            {{ item.name }} — ₹{{ item.price }}
+            <a class="menu-link" href="/add-to-cart/{{ item.id }}/">Add to Cart</a>
+        </li>
+    {% endfor %}
+</ul>
+
+
+    <br>
+    <a class="menu-link" href="/">⬅ Back</a>
+</div>
+
+</body>
+</html>
+
+
